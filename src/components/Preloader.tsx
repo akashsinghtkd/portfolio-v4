@@ -12,9 +12,20 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const [phase, setPhase] = useState<"loading" | "revealing" | "done">("loading");
 
   useEffect(() => {
+    // Already played in this tab — hand control to the page immediately.
+    if (document.documentElement.classList.contains("intro-seen")) {
+      onComplete();
+      return;
+    }
+    try {
+      sessionStorage.setItem("intro", "1");
+    } catch {
+      // Private mode or blocked storage: just play the intro again.
+    }
+
     let raf: number;
     let start: number | null = null;
-    const duration = 2200;
+    const duration = 900;
 
     const animate = (timestamp: number) => {
       if (!start) start = timestamp;

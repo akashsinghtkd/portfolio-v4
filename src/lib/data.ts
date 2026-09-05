@@ -20,11 +20,13 @@ export const personalInfo = {
   github: "https://github.com/akashsinghtkd",
   linkedin: "https://www.linkedin.com/in/akash-singh-37878a146/",
   resume: "/Akash-Singh-Senior-Full-Stack-Developer.pdf",
+  // Short enough to carry display type. The detail lives in `bio` below.
+  aboutLead: "I turn briefs into systems that stay up — and lead the people who build them.",
   bio:
     "I am a Senior Full Stack Developer and Tech Lead with 6+ years of experience building and " +
     "scaling production web and e-commerce systems. I have delivered 50+ industry-level applications " +
     "and 30+ CMS platforms for clients across Singapore, Malaysia, Australia, Germany, Italy, North " +
-    "America and India — owning architecture, delivery, servers and the team that builds them.",
+    "America and India — owning architecture, delivery and production infrastructure end to end.",
   bioSecondary:
     "My day-to-day is Laravel and PHP on the backend, React, Next.js and Vue on the front, MySQL and " +
     "PostgreSQL underneath, and Linux servers with CI/CD holding it together. Over the last two years " +

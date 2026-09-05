@@ -24,32 +24,34 @@
   --accent-dim: #8b7340;
   --surface: #12121a;
   --surface-elevated: #1a1a26;
-  --muted: #6b6b7b;
+  /* 5.9:1 on the darkest theme background — WCAG AA for body text. */
+  --muted: #8a8a9a;
   --border-subtle: rgba(255, 255, 255, 0.06);
   --grain-opacity: 0.035;
 }
 
 /* ─── BASE ─── */
-* {
-  cursor: none !important;
-}
-
-@media (max-width: 768px) {
+/* Only hide the native cursor where SiteChrome actually renders a custom one:
+   a fine pointer, and no reduced-motion preference. */
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
   * {
-    cursor: auto !important;
+    cursor: none !important;
   }
 }
 
 html {
   scroll-behavior: auto;
   background: var(--background);
+  /* `clip` (not `hidden`) contains the horizontal-scroll section without
+     turning <html> into a scroll container. */
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -381,9 +383,14 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Repeat visit in this tab — the intro overlay never paints. */
+.intro-seen .preloader {
+  display: none !important;
+}
+
 /* ── Skill tags ─────────────────────────────────────────────── */
 .skill-tag {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1;
   padding: 0.45rem 0.7rem;
   border-radius: 999px;

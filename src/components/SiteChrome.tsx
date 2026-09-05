@@ -32,7 +32,9 @@ export default function SiteChrome() {
     <>
       <AmbientTheme />
       {!isTouch && !reducedMotion && <CustomCursor />}
-      {!reducedMotion && <Preloader onComplete={handleIntroComplete} />}
+      {!reducedMotion && !introDone && (
+        <Preloader onComplete={handleIntroComplete} />
+      )}
       <ScrollProgress />
       <FilmGrain />
       {introDone && allowHeavyMotion && (

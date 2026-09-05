@@ -118,7 +118,7 @@ export default function Experience() {
                 </p>
 
                 {/* Description */}
-                <ul className="space-y-2">
+                <ul className="space-y-2 max-w-[52ch]">
                   {exp.description.map((item, j) => (
                     <motion.li
                       key={j}

@@ -15,7 +15,7 @@ export default function About() {
   const y2 = useTransform(scrollYProgress, [0, 1], [50, -50]);
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
-  const words = personalInfo.bio.split(" ");
+  const words = personalInfo.aboutLead.split(" ");
 
   return (
     <section
@@ -67,16 +67,29 @@ export default function About() {
               ))}
             </p>
 
-            <motion.p
-              className="text-base md:text-lg leading-relaxed mt-10 max-w-3xl"
-              style={{ color: "var(--muted)" }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              {personalInfo.bioSecondary}
-            </motion.p>
+            <div className="mt-10 grid gap-5 max-w-[52ch]">
+              <motion.p
+                className="text-base md:text-lg leading-relaxed"
+                style={{ color: "var(--muted)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                {personalInfo.bio}
+              </motion.p>
+
+              <motion.p
+                className="text-base md:text-lg leading-relaxed"
+                style={{ color: "var(--muted)" }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1, duration: 0.6 }}
+              >
+                {personalInfo.bioSecondary}
+              </motion.p>
+            </div>
           </div>
 
           {/* Info grid */}

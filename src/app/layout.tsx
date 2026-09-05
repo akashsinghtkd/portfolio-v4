@@ -113,7 +113,11 @@ export default function RootLayout({
         {/* Runs before paint: strips the no-JS fallback so entry animations play. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `document.documentElement.classList.remove('no-js')`,
+            __html:
+              "document.documentElement.classList.remove('no-js');" +
+              // Repeat visit in this tab: skip the intro before anything paints.
+              "try{if(sessionStorage.getItem('intro'))" +
+              "document.documentElement.classList.add('intro-seen')}catch(e){}",
           }}
         />
         <script
