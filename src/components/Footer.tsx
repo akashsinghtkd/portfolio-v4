@@ -29,12 +29,12 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4
+            <h3
               className="text-xs tracking-[0.2em] uppercase mb-4"
               style={{ color: "var(--accent)" }}
             >
               Navigation
-            </h4>
+            </h3>
             <ul className="space-y-2">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -53,12 +53,12 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h4
+            <h3
               className="text-xs tracking-[0.2em] uppercase mb-4"
               style={{ color: "var(--accent)" }}
             >
               Connect
-            </h4>
+            </h3>
             <ul className="space-y-2">
               <li>
                 <a

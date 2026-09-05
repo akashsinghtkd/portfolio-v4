@@ -109,7 +109,8 @@ function ProjectCard({
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full border border-[var(--border-subtle)] flex items-center justify-center group-hover:border-[var(--accent)] transition-colors flex-shrink-0"
+                aria-label={`Open ${project.title} in a new tab`}
+                className="w-11 h-11 rounded-full border border-[var(--border-subtle)] flex items-center justify-center group-hover:border-[var(--accent)] transition-colors flex-shrink-0"
                 data-magnetic
               >
                 <svg
@@ -119,6 +120,7 @@ function ProjectCard({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
+                  aria-hidden="true"
                   className="group-hover:text-[var(--accent)] transition-colors"
                 >
                   <path d="M1 13L13 1M13 1H5M13 1v8" />
