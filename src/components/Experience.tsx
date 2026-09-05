@@ -112,6 +112,11 @@ export default function Experience() {
                   {exp.company} · {exp.location}
                 </div>
 
+                {/* One-line summary */}
+                <p className="text-base mb-5 max-w-2xl leading-relaxed">
+                  {exp.summary}
+                </p>
+
                 {/* Description */}
                 <ul className="space-y-2">
                   {exp.description.map((item, j) => (

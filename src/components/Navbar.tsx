@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
-import { navLinks } from "@/lib/data";
+import { navLinks, personalInfo } from "@/lib/data";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -67,7 +67,19 @@ export default function Navbar() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-5">
+            <motion.a
+              href={personalInfo.resume}
+              download
+              className="text-xs tracking-[0.15em] uppercase transition-colors hover:text-[var(--accent)]"
+              style={{ color: "var(--muted)" }}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+              data-cursor-expand
+            >
+              CV
+            </motion.a>
             <motion.a
               href="#contact"
               className="magnetic-btn text-xs !py-2.5 !px-5 rounded-full"
@@ -140,6 +152,18 @@ export default function Navbar() {
                   {link.label}
                 </motion.a>
               ))}
+              <motion.a
+                href={personalInfo.resume}
+                download
+                className="text-sm tracking-[0.2em] uppercase"
+                style={{ color: "var(--muted)" }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                onClick={() => setIsOpen(false)}
+              >
+                Download CV ↓
+              </motion.a>
               <motion.a
                 href="#contact"
                 className="magnetic-btn mt-4"

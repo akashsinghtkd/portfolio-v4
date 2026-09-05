@@ -1,0 +1,13 @@
+/**
+ * Canonical site URL.
+ *
+ * Set NEXT_PUBLIC_SITE_URL once a custom domain is attached. On Vercel the
+ * production domain is injected automatically, so previews and production
+ * both resolve correctly without any manual configuration.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/$/, "");

@@ -1,6 +1,31 @@
 "use client";
 
 import { useRef, useMemo, useCallback } from "react";
+
+/**
+ * Deterministic PRNG (mulberry32). Replaces rand() so particle layout is
+ * a pure function of its seed — stable across renders and safe to memoize.
+ */
+const MAX_LINES = 2000;
+
+/**
+ * Line buffers live at module scope on purpose. They are handed straight to the
+ * GPU and rewritten every frame, so they must be stable and mutable — neither
+ * of which React state or memoized values allow. There is a single decorative
+ * canvas instance, so sharing them is safe.
+ */
+const LINE_POSITIONS = new Float32Array(MAX_LINES * 6);
+const LINE_COLORS = new Float32Array(MAX_LINES * 6);
+
+function seededRandom(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useDeviceDetect } from "@/hooks/useDeviceDetect";
@@ -22,19 +47,20 @@ function Particles() {
     const pos = new Float32Array(count * 3);
     const vel = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
+    const rand = seededRandom(0x9e3779b9);
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      pos[i3] = (Math.random() - 0.5) * 20;
-      pos[i3 + 1] = (Math.random() - 0.5) * 20;
-      pos[i3 + 2] = (Math.random() - 0.5) * 10;
+      pos[i3] = (rand() - 0.5) * 20;
+      pos[i3 + 1] = (rand() - 0.5) * 20;
+      pos[i3 + 2] = (rand() - 0.5) * 10;
 
-      vel[i3] = (Math.random() - 0.5) * 0.003;
-      vel[i3 + 1] = (Math.random() - 0.5) * 0.003;
-      vel[i3 + 2] = (Math.random() - 0.5) * 0.001;
+      vel[i3] = (rand() - 0.5) * 0.003;
+      vel[i3 + 1] = (rand() - 0.5) * 0.003;
+      vel[i3 + 2] = (rand() - 0.5) * 0.001;
 
       // Gold to white color palette
-      const t = Math.random();
+      const t = rand();
       col[i3] = 0.77 + t * 0.14;     // R
       col[i3 + 1] = 0.64 + t * 0.27; // G
       col[i3 + 2] = 0.35 + t * 0.55; // B
@@ -129,10 +155,9 @@ function ConnectionLines({
   count: number;
 }) {
   const lineRef = useRef<THREE.LineSegments>(null);
-  const maxLines = 2000;
-
-  const linePositions = useMemo(() => new Float32Array(maxLines * 6), [maxLines]);
-  const lineColors = useMemo(() => new Float32Array(maxLines * 6), [maxLines]);
+  const maxLines = MAX_LINES;
+  const linePositions = LINE_POSITIONS;
+  const lineColors = LINE_COLORS;
 
   useFrame(() => {
     if (!lineRef.current) return;

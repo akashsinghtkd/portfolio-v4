@@ -380,3 +380,70 @@ html.lenis, html.lenis body {
     display: none;
   }
 }
+
+/* ── Skill tags ─────────────────────────────────────────────── */
+.skill-tag {
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  color: var(--muted);
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--surface-elevated) 60%, transparent);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.skill-tag:hover {
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* ── Accessibility ──────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #0a0a0f;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Content must be readable even if JavaScript never runs. Framer Motion sets
+   inline opacity:0 on entry animations; without JS those elements would stay
+   invisible, so force them visible for no-JS visitors and crawlers. */
+.no-js [style*="opacity:0"],
+.no-js [style*="opacity: 0"],
+.no-js .opacity-0 {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .film-grain {
+    display: none !important;
+  }
+}

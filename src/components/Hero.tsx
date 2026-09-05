@@ -14,6 +14,12 @@ export default function Hero() {
   useEffect(() => {
     if (!headingRef.current) return;
 
+    // Reduced motion: show the hero immediately, skip the split-text reveal.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (subtitleRef.current) subtitleRef.current.style.opacity = "1";
+      return;
+    }
+
     const ctx = gsap.context(() => {
       // Split heading text into characters for reveal
       const heading = headingRef.current!;
@@ -97,6 +103,17 @@ export default function Hero() {
           </span>
         </motion.div>
 
+        {/* Availability */}
+        <motion.p
+          className="mb-6 text-xs tracking-[0.2em] uppercase"
+          style={{ color: "var(--accent)" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          {personalInfo.availability}
+        </motion.p>
+
         {/* Main heading — GSAP animated */}
         <h1
           ref={headingRef}
@@ -134,6 +151,15 @@ export default function Hero() {
           <MagneticButton href="#projects" as="a" className="rounded-full">
             View My Work
           </MagneticButton>
+          <a
+            href={personalInfo.resume}
+            download
+            className="text-sm tracking-[0.15em] uppercase transition-colors hover:text-[var(--accent)]"
+            style={{ color: "var(--muted)" }}
+            data-cursor-expand
+          >
+            Download CV ↓
+          </a>
           <a
             href="#contact"
             className="text-sm tracking-[0.15em] uppercase transition-colors hover:text-[var(--accent)]"

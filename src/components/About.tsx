@@ -66,6 +66,17 @@ export default function About() {
                 </motion.span>
               ))}
             </p>
+
+            <motion.p
+              className="text-base md:text-lg leading-relaxed mt-10 max-w-3xl"
+              style={{ color: "var(--muted)" }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              {personalInfo.bioSecondary}
+            </motion.p>
           </div>
 
           {/* Info grid */}
@@ -84,7 +95,7 @@ export default function About() {
               },
               {
                 label: "Focus",
-                value: "Fullstack & AI",
+                value: "Fullstack, AI & Team Lead",
               },
             ].map((item, i) => (
               <motion.div

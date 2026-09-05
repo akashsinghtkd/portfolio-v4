@@ -1,150 +1,211 @@
 // ═══════════════════════════════════════════════════
 // PORTFOLIO DATA — Akash Singh
+// Single source of truth. Keep in sync with the CV.
 // ═══════════════════════════════════════════════════
 
 export const personalInfo = {
   name: "Akash Singh",
   firstName: "Akash",
   lastName: "Singh",
-  title: "Fullstack Developer & AI Engineer",
-  tagline: "I don't just write code. I engineer solutions.",
-  subtitle: "Not just another developer. A partner who delivers.",
-  experience: "10+",
+  title: "Senior Full Stack Developer & Tech Lead",
+  tagline: "I lead teams that ship production software.",
+  subtitle: "Laravel, Node.js and React — with AI built in where it earns its place.",
+  experience: "6+",
   email: "akashsinghtkd01@gmail.com",
-  phone: ["+91 91208 93137", "+91 90058 93137"],
-  location: "India — Available Worldwide",
+  phone: "+91 90058 93137",
+  phoneHref: "tel:+919005893137",
+  whatsapp: "https://wa.me/919005893137",
+  location: "Lucknow, India",
+  availability: "Open to Senior Full Stack & Tech Lead roles",
   github: "https://github.com/akashsinghtkd",
-  linkedin: "https://linkedin.com/in/akash-singh-37878a146/",
-  bio: "10+ years building software with focus on fullstack development and AI integration. From crafting pixel-perfect UIs to architecting complex backend systems — I turn ambitious ideas into production-ready products.",
+  linkedin: "https://www.linkedin.com/in/akash-singh-37878a146/",
+  resume: "/Akash-Singh-Senior-Full-Stack-Developer.pdf",
+  bio:
+    "I am a Senior Full Stack Developer and Tech Lead with 6+ years of experience building and " +
+    "scaling production web and e-commerce systems. I have delivered 50+ industry-level applications " +
+    "and 30+ CMS platforms for clients across Singapore, Malaysia, Australia, Germany, Italy, North " +
+    "America and India — owning architecture, delivery, servers and the team that builds them.",
+  bioSecondary:
+    "My day-to-day is Laravel and PHP on the backend, React, Next.js and Vue on the front, MySQL and " +
+    "PostgreSQL underneath, and Linux servers with CI/CD holding it together. Over the last two years " +
+    "I have been integrating LLMs into those same products — chatbots, retrieval-augmented search and " +
+    "document automation — where they solve a real problem, not as a demo.",
   stats: [
-    { label: "Projects Shipped", value: "50+" },
-    { label: "Years in the Game", value: "10+" },
-    { label: "Happy Clients", value: "30+" },
-    { label: "Chai Consumed", value: "∞" },
+    { label: "Applications Shipped", value: "50+" },
+    { label: "CMS Platforms Built", value: "30+" },
+    { label: "Years Experience", value: "6+" },
+    { label: "Countries Served", value: "7" },
   ],
 };
 
-export interface Skill {
-  name: string;
-  level: number; // 0-100
-}
+// ─────────────────────────────────────────────── Skills
 
-export interface SkillCategory {
+export interface SkillGroup {
   category: string;
   icon: string;
-  skills: Skill[];
+  summary: string;
+  skills: string[];
 }
 
-export const skillCategories: SkillCategory[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    category: "AI / ML",
-    icon: "🧠",
+    category: "AI & Automation",
+    icon: "AI",
+    summary: "LLM features inside real products, not demos.",
     skills: [
-      { name: "OpenAI / GPT APIs", level: 92 },
-      { name: "LangChain & RAG", level: 88 },
-      { name: "LLM Fine-tuning", level: 78 },
-      { name: "AI Automation", level: 90 },
-    ],
-  },
-  {
-    category: "Frontend",
-    icon: "🎨",
-    skills: [
-      { name: "React / Next.js", level: 95 },
-      { name: "Vue.js / Alpine.js", level: 85 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "TypeScript", level: 90 },
+      "OpenAI API",
+      "Anthropic Claude API",
+      "RAG & Vector Search",
+      "Embeddings",
+      "Prompt Engineering",
+      "AI Chatbots",
+      "OCR Pipelines",
+      "n8n / Make.com",
+      "Workflow Automation",
     ],
   },
   {
     category: "Backend",
-    icon: "⚙️",
+    icon: "BE",
+    summary: "Where most of my 6 years have gone.",
     skills: [
-      { name: "Node.js / Express", level: 94 },
-      { name: "Python / FastAPI", level: 85 },
-      { name: "PHP / Laravel", level: 88 },
-      { name: "REST & GraphQL", level: 92 },
+      "PHP 8",
+      "Laravel",
+      "Node.js",
+      "Express.js",
+      "REST API Design",
+      "Queues & Job Workers",
+      "JWT / OAuth 2.0",
+      "Laravel Sanctum",
+      "Livewire",
     ],
   },
   {
-    category: "Database",
-    icon: "🗄️",
+    category: "Frontend",
+    icon: "FE",
+    summary: "Interfaces that hold up under real traffic.",
     skills: [
-      { name: "MySQL", level: 90 },
-      { name: "PostgreSQL", level: 88 },
-      { name: "MongoDB", level: 85 },
-      { name: "Redis", level: 80 },
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Alpine.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Responsive & Accessible UI",
     ],
   },
   {
-    category: "DevOps & Cloud",
-    icon: "☁️",
+    category: "Data",
+    icon: "DB",
+    summary: "Schema design through to million-row migrations.",
     skills: [
-      { name: "Docker", level: 85 },
-      { name: "CI/CD Pipelines", level: 88 },
-      { name: "AWS / Cloud", level: 82 },
-      { name: "Git & VCS", level: 95 },
+      "MySQL",
+      "PostgreSQL",
+      "Redis",
+      "Schema Design",
+      "Query Optimization",
+      "Indexing",
+      "Bulk Data Migration",
+    ],
+  },
+  {
+    category: "Commerce & CMS",
+    icon: "EC",
+    summary: "30+ storefronts across B2B and D2C.",
+    skills: [
+      "Shopify & Shopify Plus",
+      "Liquid",
+      "WordPress",
+      "WooCommerce",
+      "Custom Themes & Plugins",
+      "Stripe / PayPal / Razorpay",
+      "B2B & D2C Flows",
+      "Multi-Currency",
+    ],
+  },
+  {
+    category: "Infrastructure",
+    icon: "OPS",
+    summary: "I set up the servers I deploy to.",
+    skills: [
+      "Linux Administration",
+      "Nginx",
+      "Git & Git Flow",
+      "CI/CD Pipelines",
+      "GitHub Actions",
+      "AWS (EC2, S3, RDS)",
+      "Vercel",
+      "Docker",
+      "SSL & Monitoring",
+    ],
+  },
+  {
+    category: "Leadership",
+    icon: "LD",
+    summary: "Tech lead on parallel client projects.",
+    skills: [
+      "Technical Team Leadership",
+      "Sprint Planning",
+      "Code Review",
+      "Developer Mentoring",
+      "Requirement Gathering",
+      "Client Communication",
+      "Release Management",
+      "Project Estimation",
     ],
   },
 ];
+
+// ─────────────────────────────────────────────── Experience
 
 export interface Experience {
   title: string;
   company: string;
   location: string;
   period: string;
+  summary: string;
   description: string[];
   current?: boolean;
 }
 
 export const experiences: Experience[] = [
   {
-    title: "Software Engineer & AI Solutions Lead",
+    title: "Software Engineer / Tech Lead",
     company: "Jamtech Technologies Pvt. Ltd.",
-    location: "Lucknow",
-    period: "2021 — Present",
+    location: "Lucknow, India",
+    period: "June 2021 — Present",
     current: true,
+    summary:
+      "Tech lead on 50+ industry-level applications and 30+ CMS platforms for clients across seven countries.",
     description: [
-      "Lead project teams end-to-end — architecture, development, deployment",
-      "Built and shipped AI-powered features across client platforms",
-      "Set up CI/CD pipelines, dedicated servers, and DevOps workflows",
-      "Managed large-scale e-commerce platforms handling heavy traffic",
+      "Lead developer on 50+ web, e-commerce and community applications and 30+ CMS platforms, owning architecture, delivery, deployment and maintenance",
+      "Lead and mentor the development team across parallel client projects — sprint planning, task allocation, code review and release management; team delivery speed up 20%",
+      "Integrated OpenAI and Claude APIs into live products for chatbots, content generation and smart search, cutting manual content and support effort by ~40%",
+      "Built RAG pipelines with embeddings and vector search for natural-language product and knowledge-base search",
+      "Cut average page load by up to 45% on high-traffic pages through MySQL query optimization and Redis caching",
+      "Set up and hardened dedicated Linux servers and Git-based CI/CD, taking deployments from hours to under 10 minutes",
+      "Migrated 1M+ record datasets through queue-based Laravel jobs, eliminating timeout failures",
+      "Own client communication and requirement gathering, turning business goals into scope, timelines and releases",
     ],
   },
   {
     title: "Web Developer",
     company: "WebTechHive Technologies Pvt. Ltd.",
-    location: "Lucknow",
-    period: "2020 — 2021",
+    location: "Lucknow, India",
+    period: "March 2020 — June 2021",
+    summary:
+      "End-to-end website and CMS delivery for 20+ clients.",
     description: [
-      "Built full websites using JavaScript, PHP, MySQL",
-      "Created custom themes and plugins",
-      "Integrated third-party APIs and payment systems",
-    ],
-  },
-  {
-    title: "Freelance Developer & AI Exploration",
-    company: "Self-Employed",
-    location: "Remote",
-    period: "2018 — 2020",
-    description: [
-      "Delivered 20+ freelance projects across industries",
-      "Transitioned to modern React/Node stack",
-      "Started building AI prototypes and automation scripts",
-    ],
-  },
-  {
-    title: "Self-Taught Developer",
-    company: "The Grind",
-    location: "The Internet",
-    period: "2016 — 2018",
-    description: [
-      "Built 30+ practice projects to learn the craft",
-      "Mastered core web technologies through hands-on building",
-      "Landed first paid project through pure hustle",
+      "Delivered websites and CMS solutions for 20+ clients using PHP, JavaScript, MySQL, HTML5 and CSS3",
+      "Built custom WordPress themes and plugins from scratch, replacing paid third-party tools",
+      "Integrated third-party REST APIs for bookings, payments and CRM sync",
+      "Improved PageSpeed scores through refactoring, caching and asset optimization",
     ],
   },
 ];
+
+// ─────────────────────────────────────────────── Services
 
 export interface Service {
   title: string;
@@ -155,53 +216,57 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    title: "Fullstack Web Development",
+    title: "Full Stack Development",
     shortTitle: "Fullstack",
     description:
-      "From landing pages to complex web apps — frontend, backend, database, and deployment, all handled.",
+      "Frontend, backend, database and deployment handled by one person who has shipped 50+ of them.",
     icon: "01",
   },
   {
     title: "AI Integration",
     shortTitle: "AI",
     description:
-      "Chatbots, smart search, document Q&A, content generation — making your product smarter with AI.",
+      "Chatbots, retrieval-augmented search, document Q&A and content generation wired into products you already run.",
     icon: "02",
   },
   {
-    title: "SaaS Development",
-    shortTitle: "SaaS",
+    title: "E-commerce Engineering",
+    shortTitle: "Commerce",
     description:
-      "Multi-tenant apps with auth, billing, dashboards, user management — the full SaaS stack.",
+      "Shopify Plus, WooCommerce and custom Laravel storefronts — B2B tiers, D2C flows, payments and multi-currency.",
     icon: "03",
   },
   {
     title: "Automation Systems",
     shortTitle: "Automation",
     description:
-      "Workflow automation, data pipelines, scheduled jobs — eliminate repetitive work with smart systems.",
+      "Workflow automation, data pipelines and scheduled jobs that remove repetitive manual work.",
     icon: "04",
-  },
-  {
-    title: "Custom Software",
-    shortTitle: "Custom",
-    description:
-      "Software that fits your exact workflow. No bloat, no unnecessary features — just what you need.",
-    icon: "05",
   },
   {
     title: "API Development",
     shortTitle: "APIs",
     description:
-      "Clean, well-documented REST or GraphQL APIs with proper auth and rate limiting.",
+      "Documented REST APIs with proper authentication, rate limiting and versioning.",
+    icon: "05",
+  },
+  {
+    title: "Technical Leadership",
+    shortTitle: "Tech Lead",
+    description:
+      "Architecture decisions, code review, sprint planning and mentoring for teams that need a senior hand.",
     icon: "06",
   },
 ];
+
+// ─────────────────────────────────────────────── Projects
 
 export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  role: string;
+  region: string;
   technologies: string[];
   url?: string;
   featured?: boolean;
@@ -210,20 +275,24 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "Remtra",
-    subtitle: "Office Furniture Store",
+    title: "Togoparts",
+    subtitle: "Cycling Marketplace & Community",
     description:
-      "Built entire Shopify store from scratch — custom theme, optimized product pages, and seamless checkout experience.",
-    technologies: ["Shopify", "Liquid", "Theme Dev", "E-commerce"],
-    url: "https://shop.remtra.de/",
+      "Marketplace listings, member community and events for Singapore's cycling platform. Led feature development, API integration, performance tuning and server operations.",
+    role: "Tech Lead Developer",
+    region: "Singapore",
+    technologies: ["Laravel", "Vue.js", "MySQL", "REST API"],
+    url: "https://togoparts.com",
     featured: true,
-    color: "#4a6741",
+    color: "#1a5276",
   },
   {
     title: "Ethical Swag",
     subtitle: "Sustainable Merch Platform",
     description:
-      "North America's leading B Corp sustainable promo company. Full e-commerce app with custom product builder.",
+      "North America's leading B Corp sustainable promo company. Full e-commerce application with a custom product builder.",
+    role: "Tech Lead Developer",
+    region: "North America",
     technologies: ["Node.js", "Next.js", "E-commerce", "Custom Builder"],
     url: "https://ethicalswag.com/",
     featured: true,
@@ -233,73 +302,148 @@ export const projects: Project[] = [
     title: "Dealord",
     subtitle: "Custom CRM System",
     description:
-      "Multi-role access, quotation pipelines, logistics assignment, invoice tracking — a complete CRM solution.",
-    technologies: ["Node.js", "React.js", "PostgreSQL", "REST API"],
+      "Multi-role access control, quotation pipelines, logistics assignment and invoice tracking in a single operations CRM.",
+    role: "Tech Lead Developer",
+    region: "Italy",
+    technologies: ["Node.js", "React", "PostgreSQL", "REST API"],
     url: "https://developer.dealord.it/",
+    featured: true,
     color: "#5a3d8a",
   },
   {
-    title: "AI Chatbot",
-    subtitle: "Task Automation Agent",
+    title: "Full House Wholesale",
+    subtitle: "B2B + D2C Commerce",
     description:
-      "Intelligent chatbot that handles follow-ups, manages operational tasks, and automates client communications.",
-    technologies: ["React.js", "Xano", "OpenAI", "AI Automation"],
-    color: "#1a5276",
+      "Shopify Plus running wholesale and direct-to-consumer side by side — pricing tiers, bulk ordering and customer-specific catalogs.",
+    role: "Tech Lead Developer",
+    region: "Australia",
+    technologies: ["Shopify Plus", "Liquid", "B2B", "D2C"],
+    url: "https://fullhousewholesale.shop/",
+    featured: true,
+    color: "#34495e",
   },
   {
-    title: "Pear Diamonds",
-    subtitle: "Luxury Jewelry E-commerce",
+    title: "AI Task Automation Agent",
+    subtitle: "Operational Chatbot",
     description:
-      "Elegant product pages, appointment booking, and travel ring feature for a premium jewelry brand.",
-    technologies: ["Shopify", "Liquid", "E-commerce", "Performance"],
-    url: "https://peardiamondsco.com/",
-    color: "#8b6914",
-  },
-  {
-    title: "Plezi Life",
-    subtitle: "Lifestyle Brand",
-    description:
-      "India's first brand in its category. Premium Shopify store with bold visuals and smooth animations.",
-    technologies: ["Shopify", "Theme Design", "Liquid", "UI/UX"],
-    url: "https://plezilife.com/",
-    color: "#6b2737",
+      "Chatbot that handles client follow-ups, manages operational tasks and automates routine communication.",
+    role: "Developer",
+    region: "Internal",
+    technologies: ["React", "Xano", "OpenAI API", "Automation"],
+    color: "#1f6f8b",
   },
   {
     title: "Handwriting Extractor",
     subtitle: "OCR Automation Tool",
     description:
-      "Extract contact details from handwritten notes using OCR, piped into Make.com and n8n automations.",
-    technologies: ["Node.js", "React.js", "OCR", "n8n"],
+      "Pulls contact details out of handwritten notes with OCR and pipes them into Make.com and n8n workflows.",
+    role: "Developer",
+    region: "Internal",
+    technologies: ["Node.js", "React", "OCR", "n8n"],
     color: "#2c3e50",
-  },
-  {
-    title: "Full House Wholesale",
-    subtitle: "B2B E-commerce",
-    description:
-      "Shopify Plus with B2B wholesale and D2C flows — different pricing tiers, bulk ordering, customer-specific catalogs.",
-    technologies: ["Shopify Plus", "B2B", "D2C", "Liquid"],
-    url: "https://fullhousewholesale.shop/",
-    color: "#34495e",
-  },
-  {
-    title: "CocoVeda",
-    subtitle: "Wellness E-commerce",
-    description:
-      "Singapore wellness brand with custom product pages and subscription flows for a holistic health experience.",
-    technologies: ["WordPress", "PHP", "WooCommerce", "JavaScript"],
-    url: "https://cocoveda.sg",
-    color: "#1e8449",
   },
   {
     title: "The Designer Club",
     subtitle: "Fashion Platform",
     description:
-      "Australian fashion platform connecting designers with buyers — custom collection showcases and ordering system.",
+      "Australian platform connecting designers with buyers — collection showcases, ordering system and multi-currency checkout.",
+    role: "Tech Lead Developer",
+    region: "Australia",
     technologies: ["Laravel", "Vue.js", "MySQL", "AWS S3"],
     url: "https://thedesignerclub.com.au",
     color: "#922b21",
   },
+  {
+    title: "Remtra",
+    subtitle: "Office Furniture Store",
+    description:
+      "Shopify store built from scratch — custom theme, optimized product pages and a cleaned-up checkout experience.",
+    role: "Tech Lead Developer",
+    region: "Germany",
+    technologies: ["Shopify", "Liquid", "Theme Development"],
+    url: "https://shop.remtra.de/",
+    color: "#4a6741",
+  },
+  {
+    title: "Pear Diamonds",
+    subtitle: "Luxury Jewelry Commerce",
+    description:
+      "Premium jewelry storefront with appointment booking and a travel-ring feature alongside the standard catalog.",
+    role: "Tech Lead Developer",
+    region: "United States",
+    technologies: ["Shopify", "Liquid", "Performance"],
+    url: "https://peardiamondsco.com/",
+    color: "#8b6914",
+  },
+  {
+    title: "CycleHome SG",
+    subtitle: "Bicycle E-commerce",
+    description:
+      "Bicycle and accessories store with catalog management, payment gateway integration and order management.",
+    role: "Tech Lead Developer",
+    region: "Singapore",
+    technologies: ["WordPress", "WooCommerce", "PHP", "MySQL"],
+    url: "https://www.cyclehome.sg",
+    color: "#146c94",
+  },
+  {
+    title: "Plezi Life",
+    subtitle: "Lifestyle Brand",
+    description:
+      "First brand in its category in India. Shopify storefront with bold visuals and motion-led product pages.",
+    role: "Tech Lead Developer",
+    region: "India",
+    technologies: ["Shopify", "Liquid", "UI/UX"],
+    url: "https://plezilife.com/",
+    color: "#6b2737",
+  },
+  {
+    title: "CocoVeda",
+    subtitle: "Wellness E-commerce",
+    description:
+      "Singapore wellness brand with custom product pages and subscription flows.",
+    role: "Tech Lead Developer",
+    region: "Singapore",
+    technologies: ["WordPress", "WooCommerce", "PHP", "JavaScript"],
+    url: "https://cocoveda.sg",
+    color: "#1e8449",
+  },
+  {
+    title: "Yes.my",
+    subtitle: "Business Web Platform",
+    description:
+      "Multi-module business platform with custom backend features, third-party integrations and a responsive front-end.",
+    role: "Tech Lead Developer",
+    region: "Malaysia",
+    technologies: ["PHP", "MySQL", "JavaScript"],
+    url: "https://www.yes.my",
+    color: "#7d3c98",
+  },
+  {
+    title: "101 Lab",
+    subtitle: "Brand Website",
+    description:
+      "Custom website with CMS-driven content management and long-term maintenance.",
+    role: "Tech Lead Developer",
+    region: "Singapore",
+    technologies: ["WordPress", "PHP", "Custom Theme"],
+    url: "https://101lab.co/",
+    color: "#117864",
+  },
+  {
+    title: "All1House",
+    subtitle: "E-commerce Store",
+    description:
+      "Online store with catalog management, payment integration and hosting setup handled end to end.",
+    role: "Tech Lead Developer",
+    region: "Singapore",
+    technologies: ["WordPress", "WooCommerce", "PHP"],
+    url: "https://all1house.com",
+    color: "#b9770e",
+  },
 ];
+
+// ─────────────────────────────────────────────── Why work with me
 
 export interface WhyReason {
   title: string;
@@ -309,39 +453,39 @@ export interface WhyReason {
 
 export const whyReasons: WhyReason[] = [
   {
-    title: "I Ship Fast",
+    title: "I Own The Whole Stack",
     description:
-      "No endless planning cycles. I deliver on tight timelines without cutting corners.",
+      "Architecture through deployment, servers included. No handing off the hard half to someone else.",
     number: "01",
   },
   {
-    title: "Full Ownership",
+    title: "I Lead Teams, Not Just Tickets",
     description:
-      "I own the entire lifecycle — from architecture through deployment and maintenance.",
+      "Sprint planning, code review and mentoring across parallel projects — team delivery speed up 20%.",
     number: "02",
   },
   {
-    title: "AI-First Thinking",
+    title: "50+ Shipped, Not Prototyped",
     description:
-      "Every project gets evaluated for AI opportunities that multiply value.",
+      "Every project listed here runs in production for a paying client in one of seven countries.",
     number: "03",
   },
   {
-    title: "10+ Years Deep",
+    title: "AI Where It Pays Off",
     description:
-      "Shipping production code across industries and tech stacks since 2016.",
+      "LLM features that removed ~40% of manual content and support work — evaluated on outcome, not hype.",
     number: "04",
+  },
+  {
+    title: "Performance Is A Requirement",
+    description:
+      "45% faster page loads, deployments under 10 minutes, million-row migrations that do not time out.",
+    number: "05",
   },
   {
     title: "Clear Communication",
     description:
-      "No jargon, no surprises. I explain complex things simply and keep you in the loop.",
-    number: "05",
-  },
-  {
-    title: "Long-Term Partner",
-    description:
-      "Most clients return. I build relationships, not just projects.",
+      "I work directly with clients across time zones and explain trade-offs without the jargon.",
     number: "06",
   },
 ];
@@ -351,6 +495,6 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];

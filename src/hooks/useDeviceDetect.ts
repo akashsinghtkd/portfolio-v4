@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 
 interface DeviceInfo {
   isMobile: boolean;
@@ -8,32 +8,49 @@ interface DeviceInfo {
   reducedMotion: boolean;
 }
 
+// Server and first client render agree on this, then the real values arrive.
+const SERVER_SNAPSHOT: DeviceInfo = {
+  isMobile: false,
+  isTouch: false,
+  reducedMotion: false,
+};
+
+let snapshot: DeviceInfo = SERVER_SNAPSHOT;
+
+function read(): DeviceInfo {
+  return {
+    isMobile: window.innerWidth < 768,
+    isTouch: "ontouchstart" in window || navigator.maxTouchPoints > 0,
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  };
+}
+
+function subscribe(onChange: () => void) {
+  const update = () => {
+    const next = read();
+    if (
+      next.isMobile !== snapshot.isMobile ||
+      next.isTouch !== snapshot.isTouch ||
+      next.reducedMotion !== snapshot.reducedMotion
+    ) {
+      snapshot = next;
+      onChange();
+    }
+  };
+
+  update();
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  window.addEventListener("resize", update);
+  motionQuery.addEventListener("change", update);
+
+  return () => {
+    window.removeEventListener("resize", update);
+    motionQuery.removeEventListener("change", update);
+  };
+}
+
+/** Viewport, input type and motion preference. Re-reads on resize and on
+ *  changes to the user's reduced-motion setting. */
 export function useDeviceDetect(): DeviceInfo {
-  const [device, setDevice] = useState<DeviceInfo>({
-    isMobile: false,
-    isTouch: false,
-    reducedMotion: false,
-  });
-
-  useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    setDevice({ isMobile, isTouch, reducedMotion });
-
-    const handleResize = () => {
-      setDevice((prev) => ({
-        ...prev,
-        isMobile: window.innerWidth < 768,
-      }));
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  return device;
+  return useSyncExternalStore(subscribe, () => snapshot, () => SERVER_SNAPSHOT);
 }

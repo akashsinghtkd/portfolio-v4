@@ -6,8 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function AudioToggle() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  const synthRef = useRef<any>(null);
-  const loopRef = useRef<any>(null);
+  // Tone.js is imported lazily, so only the surface actually used is typed here.
+  const synthRef = useRef<{ dispose: () => void } | null>(null);
+  const loopRef = useRef<{ start: (t: number) => void; stop: () => void } | null>(
+    null
+  );
 
   const initAudio = useCallback(async () => {
     if (synthRef.current) return;

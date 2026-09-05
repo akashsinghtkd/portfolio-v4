@@ -96,6 +96,12 @@ function ProjectCard({
               >
                 {project.subtitle}
               </p>
+              <p
+                className="text-xs mt-2 tracking-[0.08em] uppercase"
+                style={{ color: "var(--muted)" }}
+              >
+                {project.role} · {project.region}
+              </p>
             </div>
 
             {project.url && (

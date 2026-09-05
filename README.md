@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Akash Singh — Portfolio
 
-## Getting Started
+Personal portfolio and CV site for a Senior Full Stack Developer & Tech Lead.
+Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Framer Motion,
+GSAP and react-three-fiber.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional — see Environment below
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build && npm start   # production build
+npm run lint
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/
+    layout.tsx        Metadata, Person JSON-LD, skip link, no-JS fallback
+    page.tsx          Server Component — all content ships in the initial HTML
+    sitemap.ts        /sitemap.xml
+    robots.ts         /robots.txt
+    api/contact/      Contact form endpoint (validation, honeypot, rate limit)
+    globals.css       Design tokens, component classes, reduced-motion rules
+  components/
+    SiteChrome.tsx    Decorative layer: preloader, cursor, grain, particles
+    ...               One component per page section
+  lib/
+    data.ts           Single source of truth for all content
+    site.ts           Canonical URL resolution
+```
 
-## Learn More
+Two rules keep this maintainable:
 
-To learn more about Next.js, take a look at the following resources:
+1. **Content lives in `src/lib/data.ts`.** Nothing else hardcodes copy, links or
+   project details. Update the CV, update that file.
+2. **Content is server-rendered; effects are not.** `page.tsx` is a Server
+   Component so search engines, LLM crawlers and link previews read the full
+   page without running JavaScript. Everything decorative sits in `SiteChrome`,
+   which never gates the content — the preloader is an overlay, not a switch.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | no | Canonical URL. Inferred from `VERCEL_PROJECT_PRODUCTION_URL` on Vercel. |
+| `RESEND_API_KEY` | no | Enables real delivery for the contact form. |
+| `CONTACT_FROM_EMAIL` | no | Verified sender address for Resend. |
 
-## Deploy on Vercel
+Without `RESEND_API_KEY` the contact endpoint returns `503 not_configured` and
+the form falls back to opening the visitor's mail client — it never pretends a
+message was delivered.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Accessibility & motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Skip-to-content link, labelled controls, visible focus rings.
+- `prefers-reduced-motion` disables the preloader, custom cursor, particle
+  canvas, film grain and the hero's split-text reveal.
+- The 3D canvas and audio toggle never load on mobile.
+- A `no-js` class on `<html>` (removed by an inline script) forces entry
+  animations visible for visitors without JavaScript.
+
+## Deployment
+
+Deploys to Vercel with no configuration. Set `NEXT_PUBLIC_SITE_URL` once a
+custom domain is attached so canonical URLs, `robots.txt` and `sitemap.xml`
+point at the real host.

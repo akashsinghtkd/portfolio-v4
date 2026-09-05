@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useRef, useCallback } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 
 interface MagneticButtonProps {
