@@ -173,7 +173,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    title: "Software Engineer / Tech Lead",
+    title: "Senior Software Engineer",
     company: "Jamtech Technologies Pvt. Ltd.",
     location: "Lucknow, India",
     period: "June 2021 — Present",
