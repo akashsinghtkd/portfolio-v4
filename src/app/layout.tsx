@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Senior Full Stack Developer and Tech Lead with 6+ years shipping production " +
+  "Senior Full Stack Developer and Tech Lead with 7 years shipping production " +
   "web and e-commerce systems. 50+ applications and 30+ CMS platforms delivered " +
   "across seven countries with Laravel, Node.js, React and AI integration.";
 

@@ -10,7 +10,7 @@ export const personalInfo = {
   title: "Senior Full Stack Developer & Tech Lead",
   tagline: "I lead teams that ship production software.",
   subtitle: "Laravel, Node.js and React — with AI built in where it earns its place.",
-  experience: "6+",
+  experience: "7",
   email: "akashsinghtkd01@gmail.com",
   phone: "+91 90058 93137",
   phoneHref: "tel:+919005893137",
@@ -23,7 +23,7 @@ export const personalInfo = {
   // Short enough to carry display type. The detail lives in `bio` below.
   aboutLead: "I turn briefs into systems that stay up — and lead the people who build them.",
   bio:
-    "I am a Senior Full Stack Developer and Tech Lead with 6+ years of experience building and " +
+    "I am a Senior Full Stack Developer and Tech Lead with 7 years of experience building and " +
     "scaling production web and e-commerce systems. I have delivered 50+ industry-level applications " +
     "and 30+ CMS platforms for clients across Singapore, Malaysia, Australia, Germany, Italy, North " +
     "America and India — owning architecture, delivery and production infrastructure end to end.",
@@ -35,7 +35,7 @@ export const personalInfo = {
   stats: [
     { label: "Applications Shipped", value: "50+" },
     { label: "CMS Platforms Built", value: "30+" },
-    { label: "Years Experience", value: "6+" },
+    { label: "Years Experience", value: "7" },
     { label: "Countries Served", value: "7" },
   ],
 };
@@ -69,7 +69,7 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Backend",
     icon: "BE",
-    summary: "Where most of my 6 years have gone.",
+    summary: "Where most of my 7 years have gone.",
     skills: [
       "PHP 8",
       "Laravel",
