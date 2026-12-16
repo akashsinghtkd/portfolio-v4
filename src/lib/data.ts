@@ -313,16 +313,16 @@ export const projects: Project[] = [
     color: "#5a3d8a",
   },
   {
-    title: "Full House Wholesale",
-    subtitle: "B2B + D2C Commerce",
+    title: "The Designer Club",
+    subtitle: "Fashion Platform",
     description:
-      "Shopify Plus running wholesale and direct-to-consumer side by side — pricing tiers, bulk ordering and customer-specific catalogs.",
+      "Australian platform connecting designers with buyers — a headless Shopify store with a custom React front-end, collection showcases and multi-currency checkout.",
     role: "Tech Lead Developer",
     region: "Australia",
-    technologies: ["Shopify Plus", "Liquid", "B2B", "D2C"],
-    url: "https://fullhousewholesale.shop/",
+    technologies: ["Headless Shopify", "React", "GraphQL"],
+    url: "https://thedesignerclub.com.au",
     featured: true,
-    color: "#34495e",
+    color: "#922b21",
   },
   {
     title: "AI Task Automation Agent",
@@ -345,15 +345,14 @@ export const projects: Project[] = [
     color: "#2c3e50",
   },
   {
-    title: "The Designer Club",
-    subtitle: "Fashion Platform",
+    title: "Full House Wholesale",
+    subtitle: "B2B + D2C Commerce",
     description:
-      "Australian platform connecting designers with buyers — a headless Shopify store with a custom React front-end, collection showcases and multi-currency checkout.",
+      "Shopify Plus running wholesale and direct-to-consumer side by side — pricing tiers, bulk ordering and customer-specific catalogs.",
     role: "Tech Lead Developer",
     region: "Australia",
-    technologies: ["Headless Shopify", "React", "GraphQL"],
-    url: "https://thedesignerclub.com.au",
-    color: "#922b21",
+    technologies: ["Shopify Plus", "Liquid", "B2B", "D2C"],
+    color: "#34495e",
   },
   {
     title: "Remtra",
