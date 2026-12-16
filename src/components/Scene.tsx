@@ -500,11 +500,24 @@ export default function Scene() {
     resize();
     window.addEventListener("resize", resize);
 
-    const placeOf = (kind: Place): [number, number, number] => {
+    /** On tall screens: where the text under the machine starts, in px from the top of the viewport. */
+    let limits: number[] = [];
+    const placeOf = (idx: number): [number, number, number] => {
+      const kind = PLACE[idx];
       const halfW = halfH * aspect;
       const wide = aspect > 1;
-      if (kind === "stage") return wide ? [halfW * 0.5, 0.25, 0.7] : [0, 1.5, 0.46];
-      if (kind === "centre") return wide ? [0, 1.05, 0.9] : [0, 1.5, 0.52];
+      if (kind !== "dock" && !wide) {
+        // fit the machine into the free space between the menu and the text, whatever the phone
+        const perPx = (2 * halfH) / window.innerHeight;
+        const top = 64;
+        const bottom = Math.max(top + 70, (limits[idx] || window.innerHeight * 0.45) - 14);
+        const up = FLEET.has(idx) ? 3.7 : 2.15; // how far it reaches above and below its origin
+        const down = 2.05;
+        const s = Math.min(0.62, (2 * halfW) / 7, ((bottom - top) * perPx) / (up + down));
+        return [0, halfH - ((top + bottom) / 2) * perPx - ((up - down) / 2) * s, s];
+      }
+      if (kind === "stage") return [halfW * 0.5, 0.25, 0.7];
+      if (kind === "centre") return [0, 1.05, 0.9];
       // dock: shrunk into the bottom-right corner while there is text to read
       return wide ? [halfW - 0.95, -halfH + 0.8, 0.22] : [halfW - 0.52, -halfH + 0.72, 0.12];
     };
@@ -539,6 +552,13 @@ export default function Scene() {
         return r.top + window.scrollY + r.height / 2;
       });
       centers[0] = window.innerHeight / 2;
+      const top = (sel: string) => document.querySelector(sel)?.getBoundingClientRect().top ?? 0;
+      limits = ANCHORS.map((sel, n) => {
+        if (n === 0) return top(".hero-kicker") + window.scrollY;
+        if (PLACE[n] === "stage") return top(`${sel} .interlude-big`) - top(`${sel} .interlude-in`);
+        if (PLACE[n] === "centre") return top(".play") + window.scrollY - (document.documentElement.scrollHeight - window.innerHeight);
+        return 0;
+      });
     };
 
     let shown = 0; // the screen currently displayed
@@ -576,8 +596,8 @@ export default function Scene() {
       if (hop < 1) hop = Math.min(1, hop + dt / 0.8);
       const turn = smooth(0, 1, spin) * Math.PI * 2 + smooth(0, 1, hop) * Math.PI * 2;
 
-      const a = placeOf(PLACE[i]);
-      const b = placeOf(PLACE[i + 1]);
+      const a = placeOf(i);
+      const b = placeOf(i + 1);
       const bob = reduced ? 0 : Math.sin(time * 1.2) * 0.07;
       const s = a[2] + (b[2] - a[2]) * mix;
       rig.position.set(a[0] + (b[0] - a[0]) * mix, a[1] + (b[1] - a[1]) * mix + bob + Math.sin(hop * Math.PI) * 0.7 * s, 0);

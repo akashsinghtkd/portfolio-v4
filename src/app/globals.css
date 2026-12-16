@@ -1161,3 +1161,10 @@ h2 {
   border-color: var(--hot);
   caret-color: var(--hot);
 }
+
+/* Phones: always leave room above the hero text for the 3D machine. */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    padding-top: max(6rem, 32svh);
+  }
+}
