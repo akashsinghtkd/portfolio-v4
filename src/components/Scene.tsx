@@ -51,6 +51,7 @@ const FLEET = new Set([2, 3]);
 /** Sections where solid pieces stream out of the screen. */
 const EMIT = new Set([1, 5, 6]);
 const BITS = 14;
+const CONTACT = 7;
 
 const featured = projects.filter((p) => p.featured);
 const skills = skillGroups.flatMap((g) => g.skills.slice(0, 2)).slice(0, 12);
@@ -502,6 +503,8 @@ export default function Scene() {
 
     /** On tall screens: where the text under the machine starts, in px from the top of the viewport. */
     let limits: number[] = [];
+    /** px between the contact form and the right edge of the window */
+    let gutter = 0;
     const placeOf = (idx: number): [number, number, number] => {
       const kind = PLACE[idx];
       const halfW = halfH * aspect;
@@ -518,6 +521,13 @@ export default function Scene() {
       }
       if (kind === "stage") return [halfW * 0.5, 0.25, 0.7];
       if (kind === "centre") return [0, 1.05, 0.9];
+      if (idx === CONTACT && wide && gutter > 0) {
+        // beside the contact form: only as big as the margin to its right, so Send stays clear
+        const perPx = (2 * halfH) / window.innerHeight;
+        const room = gutter * perPx;
+        const s = Math.min(0.22, Math.max(0.09, (room - 0.1) / 7.8));
+        return [halfW - Math.max(room / 2, 3.9 * s + 0.05), -halfH + 0.25 + 2.3 * s, s];
+      }
       // dock: shrunk into the bottom-right corner while there is text to read
       return wide ? [halfW - 0.95, -halfH + 0.8, 0.22] : [halfW - 0.52, -halfH + 0.72, 0.12];
     };
@@ -552,6 +562,8 @@ export default function Scene() {
         return r.top + window.scrollY + r.height / 2;
       });
       centers[0] = window.innerHeight / 2;
+      const form = document.querySelector("#contact .form");
+      gutter = form ? window.innerWidth - form.getBoundingClientRect().right : 0;
       const top = (sel: string) => document.querySelector(sel)?.getBoundingClientRect().top ?? 0;
       limits = ANCHORS.map((sel, n) => {
         if (n === 0) return top(".hero-kicker") + window.scrollY;
