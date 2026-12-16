@@ -95,7 +95,8 @@ function personJsonLd() {
     sameAs: [personalInfo.github, personalInfo.linkedin],
     worksFor: {
       "@type": "Organization",
-      name: "Jamtech Technologies Pvt. Ltd.",
+      name: "Softora",
+      url: "https://softora.store",
     },
     knowsAbout: skillGroups.flatMap((g) => g.skills),
   };

@@ -176,19 +176,18 @@ export const experiences: Experience[] = [
     title: "Senior Software Engineer",
     company: "Jamtech Technologies Pvt. Ltd.",
     location: "Lucknow, India",
-    period: "June 2021 — Present",
-    current: true,
+    period: "June 2021 — December 2026",
     summary:
       "Tech lead on 50+ industry-level applications and 30+ CMS platforms for clients across seven countries.",
     description: [
       "Lead developer on 50+ web, e-commerce and community applications and 30+ CMS platforms, owning architecture, delivery, deployment and maintenance",
-      "Lead and mentor the development team across parallel client projects — sprint planning, task allocation, code review and release management; team delivery speed up 20%",
+      "Led and mentored the development team across parallel client projects — sprint planning, task allocation, code review and release management; team delivery speed up 20%",
       "Integrated OpenAI and Claude APIs into live products for chatbots, content generation and smart search, cutting manual content and support effort by ~40%",
       "Built RAG pipelines with embeddings and vector search for natural-language product and knowledge-base search",
       "Cut average page load by up to 45% on high-traffic pages through MySQL query optimization and Redis caching",
       "Set up and hardened dedicated Linux servers and Git-based CI/CD, taking deployments from hours to under 10 minutes",
       "Migrated 1M+ record datasets through queue-based Laravel jobs, eliminating timeout failures",
-      "Own client communication and requirement gathering, turning business goals into scope, timelines and releases",
+      "Owned client communication and requirement gathering, turning business goals into scope, timelines and releases",
     ],
   },
   {
