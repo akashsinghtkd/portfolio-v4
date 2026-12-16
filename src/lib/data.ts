@@ -348,10 +348,10 @@ export const projects: Project[] = [
     title: "The Designer Club",
     subtitle: "Fashion Platform",
     description:
-      "Australian platform connecting designers with buyers — collection showcases, ordering system and multi-currency checkout.",
+      "Australian platform connecting designers with buyers — a headless Shopify store with a custom React front-end, collection showcases and multi-currency checkout.",
     role: "Tech Lead Developer",
     region: "Australia",
-    technologies: ["Laravel", "Vue.js", "MySQL", "AWS S3"],
+    technologies: ["Headless Shopify", "React", "GraphQL"],
     url: "https://thedesignerclub.com.au",
     color: "#922b21",
   },
@@ -363,7 +363,6 @@ export const projects: Project[] = [
     role: "Tech Lead Developer",
     region: "Germany",
     technologies: ["Shopify", "Liquid", "Theme Development"],
-    url: "https://shop.remtra.de/",
     color: "#4a6741",
   },
   {
