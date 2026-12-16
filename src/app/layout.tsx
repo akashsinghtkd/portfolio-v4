@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0f",
+  themeColor: "#080d1c",
   colorScheme: "dark",
 };
 
@@ -107,17 +107,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`no-js ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`no-js ${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <head>
         {/* Runs before paint: strips the no-JS fallback so entry animations play. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.remove('no-js');" +
-              // Repeat visit in this tab: skip the intro before anything paints.
-              "try{if(sessionStorage.getItem('intro'))" +
-              "document.documentElement.classList.add('intro-seen')}catch(e){}",
+              "document.documentElement.classList.remove('no-js');",
           }}
         />
         <script
@@ -125,7 +123,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)]">
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
