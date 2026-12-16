@@ -12,6 +12,10 @@ import { personalInfo, projects, skillGroups } from "@/lib/data";
  * deploy log, the stack, a message being composed — and at the end, whatever
  * word the visitor types.
  *
+ * It never leaves: beside a headline it is full size, and while there is text
+ * to read it shrinks into the bottom-right corner. Some sections change it —
+ * extra monitors rise out of it, or solid pieces stream out of the screen.
+ *
  * It turns to face the cursor, spins round to change screens, and hops when
  * clicked (or on `boom` in the terminal). Decorative: content never depends
  * on it.
@@ -38,10 +42,15 @@ const smooth = (a: number, b: number, v: number) => {
 
 /** Page elements each screen belongs to, in scroll order. */
 const ANCHORS = ["#top", "#about", ".interlude", ".pin-spacer, .reel", "#experience", "#experience ~ .interlude", "#skills", "#contact", ".outro"];
-type Place = "stage" | "off" | "centre";
-/** stage: beside a headline · off: out of the way while reading · centre: the finale */
-const PLACE: Place[] = ["stage", "off", "stage", "off", "off", "stage", "off", "off", "centre"];
+type Place = "stage" | "dock" | "centre";
+/** stage: beside a headline · dock: small, bottom right, while reading · centre: the finale */
+const PLACE: Place[] = ["stage", "dock", "stage", "dock", "dock", "stage", "dock", "dock", "centre"];
 const TYPING = new Set([0, 4, 7, 8]);
+/** Sections where two more monitors rise out of the main one, each with another project. */
+const FLEET = new Set([2, 3]);
+/** Sections where solid pieces stream out of the screen. */
+const EMIT = new Set([1, 5, 6]);
+const BITS = 14;
 
 const featured = projects.filter((p) => p.featured);
 const skills = skillGroups.flatMap((g) => g.skills.slice(0, 2)).slice(0, 12);
@@ -309,6 +318,43 @@ function drawScreen(g: CanvasRenderingContext2D, scene: number, t: number, word:
   }
 }
 
+/** A small static screen for the extra monitors: one shipped project each. */
+function miniScreen(p: (typeof featured)[number]) {
+  const pad = document.createElement("canvas");
+  pad.width = 512;
+  pad.height = 320;
+  const g = pad.getContext("2d")!;
+  g.fillStyle = C.navy;
+  g.fillRect(0, 0, 512, 320);
+  g.fillStyle = C.panel;
+  g.fillRect(0, 0, 512, 34);
+  g.fillStyle = C.lime;
+  g.beginPath();
+  g.arc(22, 17, 6, 0, 7);
+  g.fill();
+  g.textBaseline = "middle";
+  let size = 62;
+  g.font = `800 ${size}px ${SANS}`;
+  const width = g.measureText(p.title).width;
+  if (width > 452) size = Math.floor((size * 452) / width);
+  g.font = `800 ${size}px ${SANS}`;
+  g.fillStyle = C.text;
+  g.fillText(p.title, 30, 120);
+  g.fillStyle = C.blue;
+  g.font = `600 22px ${SANS}`;
+  g.fillText(p.region, 32, 180);
+  [C.lime, C.blue, C.blue].forEach((c, n) => {
+    g.fillStyle = C.panel;
+    rr(g, 30 + n * 154, 220, 142, 70, 12);
+    g.fill();
+    g.fillStyle = c;
+    g.fillRect(46 + n * 154, 238, 40, 6);
+  });
+  const tex = new THREE.CanvasTexture(pad);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function buildRig(screen: THREE.Texture) {
   const rig = new THREE.Group();
   const mat = (color: string, roughness = 0.5) => new THREE.MeshStandardMaterial({ color, roughness });
@@ -366,7 +412,31 @@ function buildRig(screen: THREE.Texture) {
     props.push(o);
   });
 
-  return { rig, keys, props, COLS, ROWS };
+  // two more monitors that rise out of the main one where the story is "many products"
+  const extras = [1, 2].map((k, n) => {
+    const m = new THREE.Group();
+    const tex = miniScreen(featured[k % featured.length]);
+    add(new RoundedBoxGeometry(4.4, 2.95, 0.3, 6, 0.16), shell, 0, 0, 0, m);
+    add(new RoundedBoxGeometry(4.1, 2.62, 0.06, 4, 0.05), dark, 0, 0.05, 0.14, m);
+    add(new THREE.PlaneGeometry(3.96, 2.475), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), 0, 0.05, 0.175, m);
+    m.userData.side = n ? 1 : -1;
+    m.userData.tex = tex;
+    m.visible = false;
+    rig.add(m);
+    return m;
+  });
+
+  // solid pieces that stream out of the screen while something is being explained
+  const bitGeo = [new RoundedBoxGeometry(0.34, 0.34, 0.34, 3, 0.07), new THREE.SphereGeometry(0.19, 24, 16), new THREE.TorusGeometry(0.16, 0.07, 14, 28)];
+  const bitMat = [blue, lime, shell];
+  const bits = Array.from({ length: BITS }, (_, n) => {
+    const b = new THREE.Mesh(bitGeo[n % 3], bitMat[(n + Math.floor(n / 3)) % 3]);
+    b.visible = false;
+    rig.add(b);
+    return b;
+  });
+
+  return { rig, keys, props, extras, bits, COLS, ROWS };
 }
 
 export default function Scene() {
@@ -405,7 +475,7 @@ export default function Scene() {
     screen.colorSpace = THREE.SRGBColorSpace;
     screen.anisotropy = 4;
 
-    const { rig, keys, props, COLS, ROWS } = buildRig(screen);
+    const { rig, keys, props, extras, bits, COLS, ROWS } = buildRig(screen);
     scene.add(rig);
     const dummy = new THREE.Object3D();
     const setKey = (n: number, down: boolean) => {
@@ -433,10 +503,10 @@ export default function Scene() {
     const placeOf = (kind: Place): [number, number, number] => {
       const halfW = halfH * aspect;
       const wide = aspect > 1;
-      if (kind === "stage") return wide ? [halfW * 0.5, 0.25, 0.7] : [0, 1.85, 0.5];
+      if (kind === "stage") return wide ? [halfW * 0.5, 0.25, 0.7] : [0, 1.5, 0.46];
       if (kind === "centre") return wide ? [0, 1.05, 0.9] : [0, 1.5, 0.52];
-      // off: parked just outside the right edge while there is text to read
-      return [halfW + 3.4, 0.25, 0.5];
+      // dock: shrunk into the bottom-right corner while there is text to read
+      return wide ? [halfW - 0.95, -halfH + 0.8, 0.22] : [halfW - 0.52, -halfH + 0.72, 0.12];
     };
 
     const pointer = { x: 0, y: 0, cx: 0, cy: 0 };
@@ -474,6 +544,8 @@ export default function Scene() {
     let shown = 0; // the screen currently displayed
     let wanted = 0;
     let pressed = -1;
+    let fleet = 0;
+    let emit = 0;
     let last = performance.now();
     let frames = 0;
     let raf = 0;
@@ -489,8 +561,8 @@ export default function Scene() {
       while (i < centers.length - 2 && y > centers[i + 1]) i++;
       const span = centers[i + 1] - centers[i];
       // leave early when text is coming, arrive late when it has gone
-      const leaving = PLACE[i] !== "off" && PLACE[i + 1] === "off";
-      const arriving = PLACE[i] === "off" && PLACE[i + 1] !== "off";
+      const leaving = PLACE[i] !== "dock" && PLACE[i + 1] === "dock";
+      const arriving = PLACE[i] === "dock" && PLACE[i + 1] !== "dock";
       const mix = smooth(leaving ? 0.08 : arriving ? 0.6 : 0.4, leaving ? 0.42 : arriving ? 0.95 : 0.9, span > 0 ? clamp((y - centers[i]) / span) : 0);
 
       // changing screens: the machine turns away and comes back with the next one
@@ -518,10 +590,34 @@ export default function Scene() {
       rig.rotation.y = -lean * 0.45 + pointer.cx * 0.9 + turn;
       rig.rotation.x = 0.1 + pointer.cy * 0.5;
 
+      // what the machine is doing in this section
+      const ease = reduced ? 1 : Math.min(1, dt * 3.5);
+      fleet += ((FLEET.has(wanted) ? 1 : 0) - fleet) * ease;
+      emit += ((EMIT.has(wanted) ? 1 : 0) - emit) * ease;
+      extras.forEach((m) => {
+        const side = m.userData.side as number;
+        const out = smooth(0, 1, fleet);
+        m.visible = out > 0.01;
+        m.position.set(side * 1.3 * out, 0.6 + 2.3 * out + (reduced ? 0 : Math.sin(time * 1.3 + side) * 0.06), -0.3 + 0.1 * out);
+        m.rotation.set(0.12 * out, -side * 0.22 * out, side * 0.05 * out);
+        m.scale.setScalar(0.5 * out);
+      });
+      bits.forEach((b, n) => {
+        const p = (time * 0.26 + n / BITS) % 1;
+        const a = n * 2.399;
+        // they only take shape once clear of the screen, so the screen stays readable
+        const size = smooth(0.2, 0.5, p) * smooth(1, 0.8, p) * emit * (0.75 + (n % 4) * 0.15);
+        b.visible = size > 0.01;
+        b.position.set(Math.cos(a) * 4.3 * p, 0.6 + (Math.sin(a) * 2.5 + 0.6) * p, 0.25 + 1.5 * p);
+        b.rotation.set(time * 1.4 + n, time * 1.1 + n * 2, 0);
+        b.scale.setScalar(size);
+      });
+
       props.forEach((o, n) => {
         const home = o.userData.home as THREE.Vector3;
         const push = 1 + Math.sin(hop * Math.PI) * 0.45;
         o.position.set(home.x * push, home.y * push + (reduced ? 0 : Math.sin(time * 1.1 + n * 1.7) * 0.16), home.z);
+        if (n < 2) o.scale.setScalar(1 - smooth(0, 1, fleet)); // the top two make room for the extra monitors
         if (!reduced) {
           o.rotation.y = time * (0.5 + n * 0.12);
           o.rotation.x = Math.sin(time * 0.6 + n) * 0.35;
@@ -569,6 +665,7 @@ export default function Scene() {
       document.removeEventListener("visibilitychange", onVis);
       scene.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
       screen.dispose();
+      extras.forEach((m) => (m.userData.tex as THREE.Texture).dispose());
       renderer.dispose();
     };
   }, []);
