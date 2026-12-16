@@ -366,14 +366,14 @@ export const projects: Project[] = [
     color: "#4a6741",
   },
   {
-    title: "Pear Diamonds",
+    title: "Winnipeg Engagement Rings",
     subtitle: "Luxury Jewelry Commerce",
     description:
-      "Premium jewelry storefront with appointment booking and a travel-ring feature alongside the standard catalog.",
+      "Jewelry store, formerly Pear Diamonds — Shopify setup and launch, a custom product variation system and a travel-ring feature.",
     role: "Tech Lead Developer",
-    region: "United States",
+    region: "Canada",
     technologies: ["Shopify", "Liquid", "Performance"],
-    url: "https://peardiamondsco.com/",
+    url: "https://www.winnipegengagementrings.com/",
     color: "#8b6914",
   },
   {
