@@ -16,8 +16,9 @@ import { personalInfo, projects, skillGroups } from "@/lib/data";
  * to read it shrinks into the bottom-right corner. Some sections change it —
  * extra monitors rise out of it, or solid pieces stream out of the screen.
  *
- * It turns to face the cursor, spins round to change screens, and hops when
- * clicked (or on `boom` in the terminal). Decorative: content never depends
+ * It turns to face the cursor and hops when clicked. When the section changes
+ * its screen wipes to the next one, and the machine nods, pops or — twice only —
+ * turns right round (or on `boom` in the terminal). Decorative: content never depends
  * on it.
  */
 
@@ -52,6 +53,12 @@ const FLEET = new Set([2, 3]);
 const EMIT = new Set([1, 5, 6]);
 const BITS = 14;
 const CONTACT = 7;
+/**
+ * How the machine itself moves when its screen changes to each section. The
+ * screen always wipes; a full turn is kept for two moments only.
+ */
+type Move = "spin" | "nod" | "pop" | "wipe";
+const MOVE: Move[] = ["spin", "wipe", "pop", "wipe", "nod", "spin", "wipe", "nod", "pop"];
 
 const featured = projects.filter((p) => p.featured);
 const skills = skillGroups.flatMap((g) => g.skills.slice(0, 2)).slice(0, 12);
@@ -534,6 +541,7 @@ export default function Scene() {
 
     const pointer = { x: 0, y: 0, cx: 0, cy: 0 };
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return; // a scrolling finger is not a cursor
       pointer.x = e.clientX / window.innerWidth - 0.5;
       pointer.y = e.clientY / window.innerHeight - 0.5;
     };
@@ -549,7 +557,7 @@ export default function Scene() {
       kick();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", boom, { passive: true });
+    window.addEventListener("click", boom, { passive: true });
     window.addEventListener("scene:boom", boom);
     window.addEventListener("scene:say", onSay);
 
@@ -598,7 +606,8 @@ export default function Scene() {
       const mix = smooth(leaving ? 0.08 : arriving ? 0.6 : 0.4, leaving ? 0.42 : arriving ? 0.95 : 0.9, span > 0 ? clamp((y - centers[i]) / span) : 0);
 
       // changing screens: the machine turns away and comes back with the next one
-      const target = mix > 0.5 ? i + 1 : i;
+      // sticky around the halfway point, so a small scroll or a resizing address bar cannot flip it back and forth
+      const target = wanted === i + 1 ? (mix < 0.38 ? i : i + 1) : mix > 0.62 ? i + 1 : i;
       if (target !== wanted) {
         wanted = target;
         spin = reduced ? 1 : 0;
@@ -606,21 +615,23 @@ export default function Scene() {
       if (spin < 1) spin = Math.min(1, spin + dt / 0.9);
       if (spin >= 0.5) shown = wanted;
       if (hop < 1) hop = Math.min(1, hop + dt / 0.8);
-      const turn = smooth(0, 1, spin) * Math.PI * 2 + smooth(0, 1, hop) * Math.PI * 2;
+      const move = MOVE[wanted];
+      const beat = Math.sin(spin * Math.PI); // 0 → 1 → 0 across a screen change
+      const turn = (move === "spin" ? smooth(0, 1, spin) : 0) * Math.PI * 2 + smooth(0, 1, hop) * Math.PI * 2;
 
       const a = placeOf(i);
       const b = placeOf(i + 1);
       const bob = reduced ? 0 : Math.sin(time * 1.2) * 0.07;
       const s = a[2] + (b[2] - a[2]) * mix;
       rig.position.set(a[0] + (b[0] - a[0]) * mix, a[1] + (b[1] - a[1]) * mix + bob + Math.sin(hop * Math.PI) * 0.7 * s, 0);
-      rig.scale.setScalar(s * (1 + Math.sin(hop * Math.PI) * 0.08));
+      rig.scale.setScalar(s * (1 + Math.sin(hop * Math.PI) * 0.08) * (move === "pop" ? 1 - beat * 0.16 + Math.sin(spin * Math.PI * 2) * -0.05 : 1));
 
       // it looks at the cursor
       pointer.cx += (pointer.x - pointer.cx) * 0.07;
       pointer.cy += (pointer.y - pointer.cy) * 0.07;
       const lean = clamp(rig.position.x / (halfH * aspect), -1, 1);
       rig.rotation.y = -lean * 0.45 + pointer.cx * 0.9 + turn;
-      rig.rotation.x = 0.1 + pointer.cy * 0.5;
+      rig.rotation.x = 0.1 + pointer.cy * 0.5 + (move === "nod" ? beat * 0.5 : 0);
 
       // what the machine is doing in this section
       const ease = reduced ? 1 : Math.min(1, dt * 3.5);
@@ -656,8 +667,14 @@ export default function Scene() {
         }
       });
 
-      if (frames % 3 === 0) {
+      if (frames % 3 === 0 || spin < 1) {
         drawScreen(g, shown, time, word);
+        if (spin < 1) {
+          // every screen change wipes across the display: lime in from the left, out to the right
+          g.fillStyle = C.lime;
+          if (spin < 0.5) g.fillRect(0, 0, W * smooth(0, 0.5, spin), H);
+          else g.fillRect(W * smooth(0.5, 1, spin), 0, W, H);
+        }
         screen.needsUpdate = true;
         if (!reduced && TYPING.has(shown) && frames % 6 === 0) {
           if (pressed >= 0) setKey(pressed, false);
@@ -691,7 +708,7 @@ export default function Scene() {
       window.removeEventListener("resize", kick);
       window.removeEventListener("scroll", kick);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", boom);
+      window.removeEventListener("click", boom);
       window.removeEventListener("scene:boom", boom);
       window.removeEventListener("scene:say", onSay);
       document.removeEventListener("visibilitychange", onVis);
